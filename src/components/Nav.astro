@@ -1,0 +1,73 @@
+---
+const navItems = [
+  { href: "/", label: "Home" },
+  { href: "/articles", label: "Articles" },
+  { href: "/frameworks", label: "Frameworks" },
+  { href: "/resources", label: "Resources" },
+  { href: "/about", label: "About" },
+];
+---
+
+<header
+  style="
+    border-bottom: 1px solid rgba(31,41,55,0.8);
+    backdrop-filter: blur(14px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: radial-gradient(circle at top left, rgba(15,23,42,0.98), rgba(15,23,42,0.92));
+  "
+>
+  <nav
+    class="container"
+    style="
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    "
+  >
+    <a href="/" style="display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none;">
+      <div
+        style="
+          width: 32px;
+          height: 32px;
+          border-radius: 999px;
+          border: 1px solid rgba(75,85,99,0.95);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: 'Poppins', system-ui, sans-serif;
+          font-weight: 600;
+          font-size: 0.9rem;
+          color: #F5F7FA;
+          box-shadow: 0 0 28px rgba(47,129,247,0.65);
+          background: radial-gradient(circle at top left, #1f2937, #020617);
+        "
+      >
+        DJB
+      </div>
+      <div style="display: flex; flex-direction: column;">
+        <span style="font-size: 0.82rem; font-weight: 600;">Djerhy Jn Baptiste</span>
+        <span style="font-size: 0.72rem; color: #9CA3AF;">Asset Intelligence & GRC</span>
+      </div>
+    </a>
+
+    <div
+      style="
+        display: flex;
+        gap: 1.25rem;
+        align-items: center;
+        font-size: 0.86rem;
+      "
+    >
+      {navItems.map((item) => (
+        <a href={item.href} style="color: #E5E7EB; text-decoration: none;">
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>

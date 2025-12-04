@@ -1,0 +1,49 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  lastUpdated?: string;
+  tags?: string[];
+}
+
+const { title, subtitle, lastUpdated, tags = [] } = Astro.props;
+---
+
+<BaseLayout title={title} description={subtitle ?? title}>
+  <article class="card">
+    <header style="margin-bottom: 1.5rem;">
+      <div class="badge">
+        <span class="badge-dot" />
+        <span>Article</span>
+      </div>
+      <h1 class="heading-lg" style="margin-top: 0.5rem;">{title}</h1>
+      {subtitle && <p class="lead" style="margin-top: 0.5rem;">{subtitle}</p>}
+
+      <div
+        class="article-meta"
+        style="margin-top: 0.9rem; justify-content: space-between;"
+      >
+        {lastUpdated && (
+          <span>
+            <strong style="font-size: 0.78rem; color: #e5e7eb;">Last updated:</strong>
+            {lastUpdated}
+          </span>
+        )}
+
+        {tags.length > 0 && (
+          <div class="tag-row">
+            {tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div class="article-body">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

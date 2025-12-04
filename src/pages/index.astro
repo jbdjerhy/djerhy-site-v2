@@ -1,11 +1,69 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FeaturedWork from "../components/FeaturedWork.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Djerhy Jn Baptiste – Asset Intelligence & GRC"
+  description="Helping teams make sense of infrastructure chaos so they can tighten security, reduce waste, and prepare for the next phase of growth."
+>
+  <section class="card">
+    <div class="left-float-wrap">
+      <img 
+        src="/IMG_4115.jpg" 
+        alt="Djerhy Jn Baptiste"
+      />
+    </div>
+
+    <div class="badge">
+      <span class="badge-dot" />
+      <span>Asset Intelligence · GRC · Infrastructure</span>
+    </div>
+
+    <h1 class="heading-xl">
+      Making the stack legible so governance, risk, and security actually work.
+    </h1>
+
+    <p class="lead">
+      I help startups and growing teams understand what they really run on:
+      the hardware, networks, cloud services, identities, and workflows
+      hiding underneath dashboards and hype. My focus: asset-centric GRC,
+      infrastructure visibility, and the operational debt most roadmaps ignore.
+    </p>
+
+    <div style="margin-top: 1.5rem;" class="tag-row">
+      <span class="tag">Asset Intelligence Framework</span>
+      <span class="tag">GRC for AI & Cloud</span>
+      <span class="tag">Infrastructure Baselines</span>
+      <span class="tag">Real-world risk, not slideware</span>
+    </div>
+  </section>
+
+  <FeaturedWork />
+
+  <section style="margin-top: 2.5rem;">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Latest article</div>
+        <h2>On building intentional visibility</h2>
+      </div>
+      <a href="/articles">All articles</a>
+    </div>
+
+    <a href="/articles/intentional-visibility" class="card-muted">
+      <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
+        Article · Career & presence
+      </div>
+      <div style="margin-top: 0.3rem; font-weight: 500;">
+        A Year of Intentional Visibility
+      </div>
+      <p style="margin-top: 0.4rem; font-size: 0.86rem; color: var(--muted); line-height: 1.6;">
+        How I used consistent writing, asset-centric thinking, and public iteration
+        to build a clearer point of view in a noisy tech market.
+      </p>
+      <div style="margin-top: 0.4rem; font-size: 0.78rem; color: var(--muted);">
+        Last updated: 2025-12-03
+      </div>
+    </a>
+  </section>
+</BaseLayout>

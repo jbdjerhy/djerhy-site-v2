@@ -1,0 +1,55 @@
+---
+interface FeaturedItem {
+  title: string;
+  href: string;
+  kind: "Framework" | "Article" | "Resource";
+  blurb: string;
+}
+
+const items: FeaturedItem[] = [
+  {
+    title: "Asset Intelligence Framework – Lite Edition",
+    href: "/frameworks/asset-intelligence-framework",
+    kind: "Framework",
+    blurb: "A practical starting point for mapping the real stack: inventory, ownership, and context for modern GRC.",
+  },
+  {
+    title: "Week One Security Assessment – FinSage Capital",
+    href: "/frameworks/grc-week-one",
+    kind: "Framework",
+    blurb: "How I would structure a first-week assessment for a fictional FinTech: scope, constraints, and quick wins.",
+  },
+  {
+    title: "A Year of Intentional Visibility",
+    href: "/articles/intentional-visibility",
+    kind: "Article",
+    blurb: "Behind the scenes of building presence in tech by thinking in public and refining a system of ideas.",
+  },
+];
+---
+
+<section style="margin-top: 2.5rem;">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Featured work</div>
+      <h2>Selected frameworks & articles</h2>
+    </div>
+    <a href="/frameworks">View all</a>
+  </div>
+
+  <div class="list-grid">
+    {items.map((item) => (
+      <a href={item.href} class="card-muted">
+        <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
+          {item.kind}
+        </div>
+        <div style="margin-top: 0.25rem; font-weight: 500; font-size: 0.95rem;">
+          {item.title}
+        </div>
+        <p style="margin-top: 0.4rem; font-size: 0.86rem; color: var(--muted); line-height: 1.6;">
+          {item.blurb}
+        </p>
+      </a>
+    ))}
+  </div>
+</section>
